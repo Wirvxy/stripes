@@ -51,7 +51,7 @@ Download `Stripes.exe` for the PC, and `Stripes.apk` for Android or `Stripes.ipa
 
 ### 3. Connect them
 
-1. On the PC, choose **Show pairing code**. The window still speaks of an iPhone in places; Android works the same way.
+1. On the PC, choose **Show pairing code**.
 2. On the phone, tap **Scan the code** and point the camera at it. From then on, one tap on the PC's name connects.
 3. To add another PC later, tap **+** on the iPhone or **Add another PC** on Android.
 

@@ -1,4 +1,4 @@
-//! Stripes host: streams this PC's screen to a paired iPhone and plays its input.
+//! Stripes host: streams this PC's screen to a paired phone and plays its input.
 #![windows_subsystem = "windows"]
 mod capture;
 mod closer;

@@ -238,7 +238,7 @@ class Host:
             self.asked = time.monotonic()
             win.post(window, WM_CLOSE)
             if self.run.until(lambda: self.dialog() or not self.p.running(), 1.5) and self.p.running():
-                self.asked = time.monotonic()  # "The iPhone is connected. Quit?"
+                self.asked = time.monotonic()  # "The phone is disconnected... Quit?"
                 win.post(self.dialog(), WM_COMMAND, OK_BUTTON)
         else:
             self.asked = time.monotonic()

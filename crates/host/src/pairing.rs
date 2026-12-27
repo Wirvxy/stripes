@@ -226,7 +226,7 @@ fn enable_colour() -> bool {
 
 pub fn print(code: &str) {
     let (on, off) = if enable_colour() { ("\x1b[97;40m", "\x1b[0m") } else { ("", "") };
-    println!("\nScan this with the Stripes app on your iPhone:\n");
+    println!("\nScan this with the Stripes app on your phone:\n");
     for line in qr_lines(code).unwrap_or_default() {
         println!("{on}{line}{off}");
     }

@@ -116,19 +116,19 @@ fn words(phase: &Phase, code: bool, safe: bool) -> Words {
         Phase::Failed(why) => w("Stripes", "Stripes can’t start", why, "Close"),
         Phase::Waiting if code => w(
             "Stripes",
-            "Scan with your iPhone",
-            "In Stripes on the iPhone, choose Add a PC. Anyone with this code can control this PC.",
+            "Scan with your phone",
+            "Open Stripes on the phone and scan this code. Anyone who has it can control this PC.",
             "Done",
         ),
         Phase::Waiting => w(
             "Stripes",
-            "Ready for your iPhone",
-            "Open Stripes on the iPhone and tap this PC. You can minimise this window, but keep it open.",
+            "Ready for your phone",
+            "Open Stripes on the phone and tap this PC. You can minimise this window, but keep it open.",
             "Show pairing code",
         ),
         Phase::Live(ip) => w(
-            "Stripes, iPhone connected",
-            "iPhone connected",
+            "Stripes, phone connected",
+            "Phone connected",
             &format!("It sees this screen from {ip}.{}", if safe { " Safe mode is on, so video runs at 30 frames a second." } else { "" }),
             "Disconnect and quit",
         ),
@@ -444,7 +444,7 @@ unsafe fn replace_code(window: HWND) {
 unsafe fn copy_code(window: HWND) {
     let Some(Some(code)) = with(|s| s.ready.as_ref().map(|r| pairing::code(&r.key, r.port))) else { return };
     let copied = to_clipboard(window, &code).is_ok();
-    tell(window, if copied { "Code copied. Paste it into Stripes on the iPhone, and nowhere else." } else { "Another program is using the clipboard. Try again." });
+    tell(window, if copied { "Code copied. Paste it into Stripes on the phone, and nowhere else." } else { "Another program is using the clipboard. Try again." });
 }
 
 unsafe fn to_clipboard(window: HWND, text: &str) -> Result<()> {
@@ -579,7 +579,7 @@ unsafe extern "system" fn window_proc(window: HWND, msg: u32, wp: WPARAM, lp: LP
         WM_CLOSE => {
             // Somebody using the PC from the phone would lock themselves out.
             let live = with(|s| matches!(s.phase, Phase::Live(_))) == Some(true);
-            if !live || ask(window, w!("Quit Stripes?\n\nThe iPhone is disconnected and can't reconnect until Stripes runs again.")) {
+            if !live || ask(window, w!("Quit Stripes?\n\nThe phone is disconnected and can't reconnect until Stripes runs again.")) {
                 let _ = DestroyWindow(window);
             }
         }
@@ -791,9 +791,9 @@ mod tests {
 
         assert!(!again.again.load(SeqCst));
         s.try_again();
-        assert!(again.again.load(SeqCst) && heading(&s) == "Ready for your iPhone");
+        assert!(again.again.load(SeqCst) && heading(&s) == "Ready for your phone");
         s.hear(News::Running);
-        assert_eq!(heading(&s), "Ready for your iPhone");
+        assert_eq!(heading(&s), "Ready for your phone");
 
         // A phone that never left is still shown as connected.
         s.hear(News::Connected(ip));
