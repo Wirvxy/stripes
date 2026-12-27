@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- As in Theme.kt. -->
+    <color name="plum">#200B21</color>
+    <color name="paper">#F2EFE4</color>
+    <!-- Paper over plum: 80 and 20 percent. -->
+    <color name="paper_soft">#CCF2EFE4</color>
+    <color name="paper_line">#33F2EFE4</color>
+    <!-- Dialogs and menus, one step above the panel. -->
+    <color name="plum_up">#361F37</color>
+</resources>

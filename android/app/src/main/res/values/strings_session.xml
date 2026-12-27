@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Floating controls -->
+    <string name="session_screen">PC screen. Works like a trackpad. Tap to click, tap with two fingers to right-click.</string>
+    <string name="session_show_keyboard">Show keyboard</string>
+    <string name="session_hide_keyboard">Hide keyboard</string>
+    <string name="session_to_touch">Switch to direct touch</string>
+    <string name="session_to_trackpad">Switch to trackpad</string>
+    <string name="session_touch">Direct touch</string>
+    <string name="session_trackpad">Trackpad</string>
+    <string name="session_stats_button">Statistics</string>
+    <string name="session_disconnect">Disconnect</string>
+    <string name="session_show_controls">Show controls</string>
+
+    <!-- Statistics. The last part is one of the three below it. -->
+    <string name="session_stats">%1$.0f fps · %2$.1f Mbit/s · %3$.1f ms round trip · %4$s</string>
+    <string name="session_stats_phone">%1$.0f ms PC to phone</string>
+    <string name="session_stats_decoder">%1$.0f ms PC to decoder</string>
+    <string name="session_stats_unknown">– PC to phone</string>
+
+    <!-- Connection. %s is the name of the PC. -->
+    <string name="session_connecting">Connecting to %s…</string>
+    <string name="session_connected">Connected</string>
+    <string name="session_reconnecting">Reconnecting…</string>
+    <string name="session_help_connecting">Can’t reach %s yet</string>
+    <string name="session_help_lost">Lost the connection to %s</string>
+    <string name="session_check_pc">The PC is on and Stripes is running on it.</string>
+    <string name="session_check_network">Both are on the same Wi-Fi. Away from home, Tailscale or your VPN is on for both.</string>
+    <string name="session_check_firewall">Windows Firewall lets Stripes through on private networks.</string>
+    <string name="session_close">Close</string>
+
+    <!-- Keys above the keyboard, read aloud -->
+    <string name="session_typing">Typing on the PC</string>
+    <string name="session_key_escape">Escape</string>
+    <string name="session_key_tab">Tab</string>
+    <string name="session_key_control">Control</string>
+    <string name="session_key_alt">Alt</string>
+    <string name="session_key_shift">Shift</string>
+    <string name="session_key_windows">Windows</string>
+    <string name="session_key_left">Left arrow</string>
+    <string name="session_key_up">Up arrow</string>
+    <string name="session_key_down">Down arrow</string>
+    <string name="session_key_right">Right arrow</string>
+    <string name="session_key_delete">Delete</string>
+    <string name="session_key_home">Home</string>
+    <string name="session_key_end">End</string>
+    <string name="session_key_page_up">Page up</string>
+    <string name="session_key_page_down">Page down</string>
+    <string name="session_key_f">F %d</string>
+    <!-- For example "Control, locked" -->
+    <string name="session_key_state">%1$s, %2$s</string>
+    <string name="session_key_off">off. Two quick taps lock it</string>
+    <string name="session_key_once">on for the next key or click</string>
+    <string name="session_key_locked">locked</string>
+</resources>

@@ -2,6 +2,8 @@
 resolver = "2"
 members = ["crates/proto", "crates/mockhost", "crates/host"]
 default-members = ["crates/proto", "crates/mockhost", "crates/host"]
+# Built on its own, so that the PC program keeps its own dependencies.
+exclude = ["android"]
 
 [workspace.package]
 version = "0.1.0"

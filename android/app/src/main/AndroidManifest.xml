@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Without a camera the code can be pasted. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- The saved PCs never leave the phone. -->
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/no_backup"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Stripes"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".HomeActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="true"
+            tools:targetApi="33">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Not started again when the phone turns, so the camera stays on. -->
+        <activity
+            android:name=".AddActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false"
+            android:label="@string/add_title"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            tools:targetApi="33" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:enableOnBackInvokedCallback="true"
+            android:exported="false"
+            android:label="@string/settings"
+            tools:targetApi="33" />
+
+        <!-- Never started again while it is open: that would cut the connection. -->
+        <activity
+            android:name=".SessionActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|touchscreen|uiMode|density|fontScale|layoutDirection|locale|mcc|mnc|colorMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:theme="@style/Stripes.Session"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+    </application>
+</manifest>

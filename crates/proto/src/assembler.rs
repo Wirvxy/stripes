@@ -216,8 +216,18 @@ impl Assembler {
         }
     }
 
+    /// Something is still incomplete, so call `nacks` often.
+    pub fn waiting(&self) -> bool {
+        !self.frames.is_empty()
+    }
+
     fn give_up(&mut self) {
         self.lost += 1;
+        self.require_key();
+    }
+
+    /// Also for a decoder that reports an error: nothing but a keyframe helps then.
+    pub fn require_key(&mut self) {
         self.next = None;
         self.frames.retain(|_, p| p.is_key());
     }

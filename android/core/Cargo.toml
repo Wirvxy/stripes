@@ -1,0 +1,30 @@
+[package]
+name = "stripes-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+proto = { path = "../../crates/proto" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni-sys = "0.3.1"
+
+[dev-dependencies]
+# Proves that a changed video header still decodes to the same picture.
+openh264 = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = "line-tables-only"
+
+[workspace]

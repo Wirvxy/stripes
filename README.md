@@ -2,28 +2,33 @@
 
 # Stripes
 
-See and control your Windows PC from your iPhone: at home over Wi-Fi, or from another city over a VPN.
+See and control your Windows PC from your iPhone or Android phone: at home over Wi-Fi, or from another city over a VPN.
 
 The PC and the phone talk directly over one encrypted connection. Stripes has no account and no server of its own.
 
-| PC, ready | PC, connected | iPhone, first start | iPhone, connected |
-|---|---|---|---|
-| <img src="docs/images/pc-ready.jpg" width="200" alt="The Stripes window waits for an iPhone"> | <img src="docs/images/pc-connected.jpg" width="200" alt="The Stripes window while an iPhone is connected"> | <img src="docs/images/iphone-start.jpg" width="160" alt="The iPhone app asks for the first PC"> | <img src="docs/images/iphone-connected.jpg" width="160" alt="The iPhone app with a picture, the keyboard and statistics"> |
+| PC, ready | PC, connected |
+|---|---|
+| <img src="docs/images/pc-ready.jpg" width="240" alt="The Stripes window waits for a phone"> | <img src="docs/images/pc-connected.jpg" width="240" alt="The Stripes window while a phone is connected"> |
 
-The iPhone pictures come from an automatic test in a simulator. The coloured squares are its test picture; with your PC, you see your desktop there.
+| iPhone, first start | iPhone, connected | Android, first start | Android, connected |
+|---|---|---|---|
+| <img src="docs/images/iphone-start.jpg" width="160" alt="The iPhone app asks for the first PC"> | <img src="docs/images/iphone-connected.jpg" width="160" alt="The iPhone app with a picture, the keyboard and statistics"> | <img src="docs/images/android-start.jpg" width="160" alt="The Android app asks for the first PC"> | <img src="docs/images/android-connected.jpg" width="160" alt="The Android app with a picture and the keyboard"> |
+
+The phone pictures come from automatic tests on simulated phones. The coloured squares are the test picture; with your PC, you see your desktop there.
 
 > **This is an early test version.** It has been tested on different laptops with Intel Iris Xe graphics and works normally.
-> Please read [Known problems](#known-problems) first, and [tell us what happens](#tell-us-how-it-went).
+> The Android app is the newest part and has been used on few phones so far. Please read [Known problems](#known-problems) first, and [tell us what happens](#tell-us-how-it-went).
 
 ## What you need
 
 - A 64-bit PC with Windows 10 or later. A graphics chip with a hardware H.264 encoder is best, but not required.
-- An iPhone or iPad with iOS 16 or later.
-- A way to sign apps for your iPhone, such as Feather, AltStore or Sideloadly. Stripes is not in the App Store.
+- One of these:
+  - an Android phone with Android 8 or later
+  - an iPhone or iPad with iOS 16 or later, and a way to sign apps for it, such as Feather, AltStore or Sideloadly. Stripes is not in the App Store.
 
 ## Install
 
-Download both files from the [latest release](../../releases/latest).
+Download `Stripes.exe` for the PC, and `Stripes.apk` for Android or `Stripes.ipa` for the iPhone, from the [latest release](../../releases/latest).
 
 ### 1. On the PC
 
@@ -32,22 +37,30 @@ Download both files from the [latest release](../../releases/latest).
    **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself).
 3. When Windows Firewall asks, allow **private networks** only.
 
-### 2. On the iPhone
+### 2. On the phone
+
+**Android**
+
+1. Open `Stripes.apk` on the phone. Android asks you to allow installing apps from the browser or file app you opened it with.
+2. Google Play Protect may warn you, because Stripes is not from the Play Store. Only continue if you trust it.
+
+**iPhone**
 
 1. Sign `Stripes.ipa` with your signing app and install it. With a free Apple ID it has to be signed again every 7 days.
 2. Open it and allow the camera and the local network when it asks.
 
 ### 3. Connect them
 
-1. On the PC, choose **Show pairing code**.
-2. On the iPhone, tap **Scan the code** and point the camera at it. To add another PC later, tap **+**. From then on, one tap on the PC's name connects.
+1. On the PC, choose **Show pairing code**. The window still speaks of an iPhone in places; Android works the same way.
+2. On the phone, tap **Scan the code** and point the camera at it. From then on, one tap on the PC's name connects.
+3. To add another PC later, tap **+** on the iPhone or **Add another PC** on Android.
 
 > **The pairing code gives full control of your PC.** Don't share it, photograph it or post it in a bug report. If somebody may have seen
 > it, choose **Replace code**. Every phone paired before is cut off at once.
 
 ## Use it
 
-| On the iPhone | On the PC |
+| On the phone | On the PC |
 |---|---|
 | Move one finger | Moves the pointer, like a trackpad |
 | Tap | Click |
@@ -63,7 +76,7 @@ To control programs that run as administrator, start Stripes as administrator to
 
 ## From another network or city
 
-1. Install [Tailscale](https://tailscale.com/download) on the PC and the iPhone, and sign in to the same account on both.
+1. Install [Tailscale](https://tailscale.com/download) on the PC and the phone, and sign in to the same account on both.
 2. In Stripes on the PC, the bottom of the window now shows a **VPN** address.
 3. Choose **Show pairing code** and scan it again, so that the phone learns that address.
 
@@ -99,14 +112,15 @@ More help: [Troubleshooting](docs/TROUBLESHOOTING.md). Its commands use the name
 
 ## How fast is it?
 
-Measured on 27 December 2026 with a real screen and phone on a fast local connection, over a 49-second session: the PC took about 5.5 ms per
+Measured on 27 December 2026 with a real screen and an iPhone on a fast local connection, over a 49-second session: the PC took about 5.5 ms per
 picture and the way to the phone about 1.5 ms, with no lost packets. The time the iPhone needs to decode and show a picture comes on top.
+The delay of the Android app hasn't been measured on a real phone yet. **Show statistics** shows it on yours.
 
 ## Tell us how it went
 
 Open an [issue](../../issues/new) and say:
 
-- your Windows version, graphics chip and iPhone model
+- your Windows version, graphics chip and phone model
 - how the two were connected: Wi-Fi, hotspot or Tailscale
 - what worked, what didn't, and when
 
@@ -131,12 +145,24 @@ The result is `target\release\pc-remote-host.exe`, the same program as `Stripes.
 The iPhone app can only be built on a Mac. If you don't have one, fork this project and run **Build and test** under **Actions**: GitHub's Macs
 build it and leave the `.ipa` with the finished run.
 
+The Android app can be built on Windows (in Git Bash), Linux or a Mac. It needs JDK 17, Rust, and the Android SDK with platform 35,
+build tools 35.0.0 and NDK 28.2.13676358. `ANDROID_HOME` has to point to the SDK:
+
+```bash
+rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+bash scripts/android/build_core.sh
+cd android && bash gradlew assembleDebug
+```
+
+The result is `android/app/build/outputs/apk/debug/app-debug.apk`. It is signed with your own test key, so uninstall the released Stripes first.
+
 | Folder | Contents |
 |---|---|
 | `crates/host` | The PC program, in Rust |
 | `crates/proto` | The connection, described in [PROTOCOL.md](PROTOCOL.md) |
 | `crates/mockhost` | A stand-in PC for tests |
 | `ios` | The iPhone app, in Swift, and its tests |
+| `android` | The Android app: `core` in Rust for everything that has to be fast, thin screens in Kotlin |
 | `scripts` | Builds, tests and benchmarks |
 
 Some file names still say `pc-remote`, the project's first name.
@@ -144,3 +170,4 @@ Some file names still say `pc-remote`, the project's first name.
 ## License
 
 [MIT](LICENSE). You may use, change and share Stripes, as long as you keep the license text with it.
+The Android app reads QR codes with [ZXing](https://github.com/zxing/zxing), which has the Apache License 2.0.
