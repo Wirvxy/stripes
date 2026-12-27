@@ -1,0 +1,10 @@
+/target
+/out
+/build
+/symbols
+*.ipa
+ios/*.xcodeproj
+ios/build
+.DS_Store
+/evidence/
+/symbols/

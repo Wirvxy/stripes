@@ -1,0 +1,152 @@
+name: Build and test
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Mac minutes cost ten times as much as Linux ones, so find out first who has to run.
+  changes:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      protocol: ${{ steps.changed.outputs.protocol }}
+      host: ${{ steps.changed.outputs.host }}
+      ios: ${{ steps.changed.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: changed
+        run: bash scripts/ci/changed.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+
+  protocol:
+    needs: changes
+    if: needs.changes.outputs.protocol == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: protocol-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo test --locked -p proto -p mockhost
+
+  host:
+    needs: changes
+    if: needs.changes.outputs.host == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      # One exe that needs no Visual C++ runtime on the PC.
+      RUSTFLAGS: -C target-feature=+crt-static
+      # For the header of the diagnostic log.
+      PC_REMOTE_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: host-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo build --locked --release -p pc-remote-host --bin pc-remote-host
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pc-remote-host
+          # A crash dump can only be read with the PDB of the same build.
+          path: |
+            target/release/pc-remote-host.exe
+            target/release/pc_remote_host.pdb
+          if-no-files-found: error
+          retention-days: 14
+
+  # One job for tests and IPA: a second one would repeat the setup and be rounded up separately.
+  ios:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: build/mockhost
+          key: mockhost-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Cargo.lock', 'crates/proto/**', 'crates/mockhost/**') }}
+      - name: Start simulator, generate project, build mock PC
+        run: bash scripts/ci/prepare.sh
+      - name: Build tests and iPhone app
+        run: bash scripts/ci/build_ios.sh
+      - name: Check and pack PCRemote.ipa
+        run: bash scripts/ci/package_ipa.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PCRemote-ipa
+          path: build/ipa/PCRemote.ipa
+          if-no-files-found: error
+          retention-days: 14
+      - name: Keep the matching iPhone crash symbols separate from the IPA
+        uses: actions/upload-artifact@v7
+        with:
+          name: PCRemote-symbols
+          path: build/PCRemote.xcarchive/dSYMs/PCRemote.app.dSYM
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Test on the simulator
+        run: bash scripts/ci/test_ios.sh
+      - name: Upload logs, screenshots and test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: ios-test-results
+          path: build/ci
+          retention-days: 3
+
+  # Old against new iPhone code. Only for commits that ask for it, because it costs Mac minutes.
+  bench:
+    needs: ios
+    if: contains(github.event.head_commit.message, '[bench]')
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare the speed of the old and the new code
+        run: bash scripts/ci/bench_ios.sh
+        env:
+          BASE: 6f50a3bb170a3694d614e34f00e20ea31d65fe40
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ios-benchmark
+          path: build/ci
+          retention-days: 14

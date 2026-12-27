@@ -1,0 +1,19 @@
+[package]
+name = "mockhost"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+proto = { path = "../proto" }
+
+[[bin]]
+name = "mockhost"
+path = "src/main.rs"
+
+[[bin]]
+name = "probe"
+path = "src/probe.rs"
+
+[[bin]]
+name = "bench"
+path = "src/bench.rs"

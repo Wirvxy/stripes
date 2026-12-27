@@ -1,0 +1,93 @@
+# Turned into PCRemote.xcodeproj by `xcodegen generate` (run inside ios/).
+name: PCRemote
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "6"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  PCRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes:
+          - Resources/Info.plist
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Stripes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # Lets ProMotion iPhones show frames at up to 120 Hz.
+        CADisableMinimumFrameDurationOnPhone: true
+        NSLocalNetworkUsageDescription: Stripes connects straight to your PC on this network to show its screen and control it.
+        NSCameraUsageDescription: The camera scans the pairing code shown on your PC.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.pcremote.client
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  PCRemoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+        excludes:
+          - Fixtures
+      - path: Tests/Fixtures
+        buildPhase: resources
+      - path: ../crates/proto/vectors.txt
+        buildPhase: resources
+    dependencies:
+      - target: PCRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.pcremote.client.tests
+        GENERATE_INFOPLIST_FILE: YES
+  PCRemoteUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: PCRemote
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.pcremote.client.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PCRemote:
+    build:
+      targets:
+        PCRemote: all
+        PCRemoteTests: [test]
+        PCRemoteUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PCRemoteTests
+        - PCRemoteUITests
+    archive:
+      config: Release
