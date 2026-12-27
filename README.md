@@ -12,7 +12,7 @@ The PC and the phone talk directly over one encrypted connection. Stripes has no
 
 The iPhone pictures come from an automatic test in a simulator. The coloured squares are its test picture; with your PC, you see your desktop there.
 
-> **This is an early test version.** So far it has been used on one laptop (Intel Iris Xe) and one iPhone.
+> **This is an early test version.** It has been tested on different laptops with Intel Iris Xe graphics and works normally.
 > Please read [Known problems](#known-problems) first, and [tell us what happens](#tell-us-how-it-went).
 
 ## What you need
